@@ -1,16 +1,19 @@
 # 🔖 YYC³ AI智能协作平台
 
-> **_YanYuCloudCube_**
-> **标语**：言启象限 | 语枢未来
-> **_Words Initiate Quadrants, Language Serves as Core for the Future_**
-> **标语**：万象归元于云枢 | 深栈智启新纪元
-> **_All things converge in the cloud pivot; Deep stacks ignite a new era of intelligence_**
+<div align="center">
 
-![YYC³ Family](public/Family-001.png)
+**_YanYuCloudCube_**（YanYuCloudCube™ · 注册商标）｜ 言启象限 | 语枢未来
+***Words Initiate Quadrants, Language Serves as Core for the Future***
+万象归元于云枢 | 深栈智启新纪元
+***All things converge in the cloud pivot; Deep stacks ignite a new era of intelligence***
+
+<img src="public/yyc3-family.png" alt="YYC³ Family" width="720">
+
+</div>
 
 **永久免费开源** — 企业级AI智能学习协作平台
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![Node.js](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/) [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)](https://www.typescriptlang.org/) [![React](https://img.shields.io/badge/React-19.0-61DAFB.svg)](https://react.dev/) [![Next.js](https://img.shields.io/badge/Next.js-16.1-000000.svg)](https://nextjs.org/) [![Vitest](https://img.shields.io/badge/Vitest-4.0-6DA13F.svg)](https://vitest.dev/) [![Build](https://img.shields.io/badge/Build-Passing-brightgreen.svg)](https://github.com/YYC-Cube/yyc3-learning-platform) [![Coverage](https://img.shields.io/badge/Coverage-98.92%25-brightgreen.svg)](https://github.com/YYC-Cube/yyc3-learning-platform) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)](https://github.com/YYC-Cube/yyc3-learning-platform/pulls)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions)](https://github.com/YYC-Cube/YYC3-Learning-Platform/actions/workflows/ci.yml) [![Coverage](https://img.shields.io/badge/Coverage-Vitest_V8-6DA13F?logo=vitest)](vitest.config.ts) [![Node.js](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/) [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-blue.svg)](https://www.typescriptlang.org/) [![React](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/) [![Next.js](https://img.shields.io/badge/Next.js-16.2-000000.svg)](https://nextjs.org/) [![Vitest](https://img.shields.io/badge/Vitest-4.0-6DA13F.svg)](https://vitest.dev/) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)](https://github.com/YYC-Cube/YYC3-Learning-Platform/pulls)
 
 ---
 
@@ -53,6 +56,8 @@ YYC³ (YanYuCloudCube) AI Intelligent Learning Platform is a **free, open-source
 | SEO Metadata              | **14/14 (100%)**       | ✅     |
 | Loading States            | **14/14 (100%)**       | ✅     |
 
+> Note (2026-12): the monorepo has since grown to **9 packages** (incl. `model-adapter` v1.1.0 with 89.5% branch coverage, wave-14) and **3 backend services** — see [Project Structure](#-project-structure) and [Test Coverage](#-test-coverage).
+
 ---
 
 ### 🏗️ Architecture Overview
@@ -71,17 +76,17 @@ graph TB
         F[Course & Exam APIs]
     end
 
-    subgraph "Core Modules"
+    subgraph "Packages Layer"
         G[Autonomous AI Engine]
-        H[Model Adapter]
-        I[Learning System]
-        J[Performance Monitor]
+        H[Model Adapter v1.1.0]
+        I[Knowledge Base]
+        J[Learning System]
     end
 
-    subgraph "Infrastructure"
-        K[TypeScript Strict Mode]
-        L[Vitest + V8 Coverage]
-        M[Docker + pnpm 9]
+    subgraph "Backend Services"
+        K[AI Engine]
+        L[API Gateway]
+        M[Data Service]
     end
 
     A --> D
@@ -92,8 +97,9 @@ graph TB
     D --> I
     D --> J
     G --> K
-    H --> L
-    I --> M
+    H --> K
+    K --> L
+    L --> M
 ```
 
 ---
@@ -106,7 +112,7 @@ Enterprise-grade autonomous decision engine with event-driven architecture and g
 
 #### 🔄 Intelligent Model Adapter
 
-Unified AI model orchestration layer with intelligent routing and fallback mechanisms, supporting multi-provider integration.
+Unified AI model orchestration layer (`packages/model-adapter/`, v1.1.0) with intelligent routing and fallback mechanisms, supporting multi-provider integration.
 
 #### 🎓 Learning Platform
 
@@ -135,7 +141,7 @@ Modern React-based intelligent UI component suite in `components/intelligent-ai-
 | Technology       | Version | Purpose                                 |
 | ---------------- | ------- | --------------------------------------- |
 | **React**        | 19.0    | UI framework with Concurrent Rendering  |
-| **Next.js**      | 16.1    | React framework with App Router SSR/SSG |
+| **Next.js**      | 16.2    | React framework with App Router SSR/SSG |
 | **TypeScript**   | 5.0+    | Type-safe development (strict mode)     |
 | **Tailwind CSS** | 3.4     | Utility-first CSS framework             |
 | **Radix UI**     | 1.1+    | Accessible component primitives         |
@@ -164,8 +170,8 @@ Modern React-based intelligent UI component suite in `components/intelligent-ai-
 
 ```
 yyc3-learning-platform/
-├── app/                          # Next.js 16 App Router
-│   ├── api/                      # 14 API Routes
+├── app/                          # Next.js 16 App Router (24 pages · 14 API routes)
+│   ├── api/                      # API routes
 │   │   ├── auth/                 # Authentication (login, register)
 │   │   ├── courses/              # Course management
 │   │   ├── exams/                # Exam system
@@ -179,27 +185,61 @@ yyc3-learning-platform/
 │   ├── analytics/                # Analytics dashboard
 │   ├── career-path/              # Career planning
 │   ├── community/                # Community features
-│   ├── courses/                  # Course pages (24 total)
+│   ├── courses/                  # Course pages
 │   ├── exam/                     # Exam system
+│   ├── practice/                 # Practice exams
+│   ├── professional-exam/        # Professional exams
+│   ├── debug-exam/               # Debug-mode exams
 │   ├── learning-path/            # Learning path
 │   ├── profile/                  # User profile & settings
-│   └── progress/                 # Progress tracking
-├── components/                   # 115 UI Components
-│   ├── ui/                       # shadcn/ui base components
+│   ├── progress/                 # Progress tracking
+│   ├── accessibility/ privacy/ team/  # Accessibility / privacy / team routes
+│   └── ui-showcase/ test/        # Showcase & sandbox routes
+├── components/                   # UI components
+│   ├── ui/                       # shadcn/ui base components (59)
 │   ├── intelligent-ai-widget/    # Enterprise AI Widget
 │   └── theme-provider/           # Theme system
-├── lib/                          # 37 Library Modules
+├── lib/                          # Library modules
 │   ├── auth.ts                   # Authentication
 │   ├── database.ts               # Database layer
 │   ├── api-client.ts             # API client
 │   ├── validators.ts             # Zod validators
 │   ├── performance-monitor.ts    # Performance monitoring
 │   └── monitoring/               # Health check system
-├── packages/                     # Monorepo packages
-│   └── autonomous-engine/        # Autonomous AI Engine
-├── __tests__/                    # Test suite (37 files)
+├── packages/                     # Monorepo packages (9)
+│   ├── autonomous-engine/        # Autonomous AI Engine
+│   ├── model-adapter/            # Unified model adapter (v1.1.0)
+│   ├── knowledge-base/           # Knowledge base
+│   ├── learning-system/          # Learning system core
+│   ├── core-engine/              # Core engine
+│   ├── enterprise-ai-widget/     # Enterprise AI widget package
+│   ├── five-dimensional-management/ # Five-dimensional management
+│   ├── tool-registry/            # Tool registry
+│   └── widget-ui/                # Widget UI kit
+├── services/                     # Backend microservices (3)
+│   ├── ai-engine/                # AI engine service
+│   ├── api-gateway/              # API gateway
+│   └── data-service/             # Data service
+├── __tests__/                    # Test suite (32 files; 60 repo-wide incl. packages/)
 └── vitest.config.ts              # Vitest configuration
 ```
+
+---
+
+### 📚 Documentation
+
+Complete documentation lives in [`docs/`](docs/) — index at [docs/README.md](docs/README.md), full catalog map at [YYC3-AILP-完整映射目录.md](docs/YYC3-AILP-完整映射目录.md):
+
+| Category                | Paths                                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------- |
+| Product & Requirements  | [docs/YYC3-AILP-产品文档](docs/YYC3-AILP-产品文档) · [需求规划](docs/YYC3-AILP-需求规划)                          |
+| Architecture & Design   | [docs/YYC3-AILP-架构设计](docs/YYC3-AILP-架构设计) · [详细设计](docs/YYC3-AILP-详细设计) · [类型定义](docs/YYC3-AILP-类型定义)  |
+| Development & Ops       | [docs/YYC3-AILP-开发阶段](docs/YYC3-AILP-开发阶段) · [运维阶段](docs/YYC3-AILP-运维阶段) · [部署发布](docs/YYC3-AILP-部署发布)    |
+| Testing & QA            | [docs/YYC3-AILP-测试验证](docs/YYC3-AILP-测试验证) · [测试题库](docs/YYC3-AILP-测试题库)                            |
+| Plan / Implement / Review | [项目规划](docs/YYC3-AILP-项目规划) · [实施步骤](docs/YYC3-AILP-实施步骤) · [项目实施](docs/YYC3-AILP-项目实施) · [项目审核](docs/YYC3-AILP-项目审核) |
+| Intelligence & Support  | [智能协同](docs/YYC3-AILP-智能协同) · [智能浮窗](docs/YYC3-AILP-智能浮窗) · [综合支撑](docs/YYC3-AILP-综合支撑) · [模版规范](docs/YYC3-AILP-模版规范) |
+| API & Learning System   | [docs/YYC3-AILP-API文档](docs/YYC3-AILP-API文档) · [docs/learning-system](docs/learning-system)                  |
+| Archive & Audit         | [docs/archive](docs/archive) · [2026-05-19 全局审核](docs/YYC3-AILP-2026-05-19-全局审核-文档整理)                      |
 
 ---
 
@@ -214,8 +254,8 @@ yyc3-learning-platform/
 
 ```bash
 # Clone the repository
-git clone https://github.com/YYC-Cube/yyc3-learning-platform.git
-cd yyc3-learning-platform
+git clone git@github.com:YYC-Cube/YYC3-Learning-Platform.git
+cd YYC3-Learning-Platform
 
 # Install dependencies
 pnpm install
@@ -249,7 +289,7 @@ docker-compose up -d
 
 ### 📈 Test Coverage
 
-Coverage measured on core modules (`coverage.include` scope):
+Baseline measured on core modules (`coverage.include` scope, 2026-05 audit):
 
 | Category           | Lines      | Statements | Functions  | Branches   |
 | ------------------ | ---------- | ---------- | ---------- | ---------- |
@@ -259,6 +299,8 @@ Coverage measured on core modules (`coverage.include` scope):
 | lib infrastructure | 80%+       | 80%+       | 65%+       | 75%+       |
 
 All coverage thresholds set at **60%** minimum per metric.
+
+> Wave update (2026-12): `packages/model-adapter` v1.1.0 — Istanbul full-scope branch coverage **71.86% → 89.5%** (≥85% gate met, wave-14).
 
 ---
 
@@ -312,9 +354,8 @@ All coverage thresholds set at **60%** minimum per metric.
 
 ### 🌐 Links
 
-- **Official Site**: [https://yyc3.0379.email](https://yyc3.0379.email)
-- **Documentation**: [https://docs.yyc3.0379.email](https://docs.yyc3.0379.email)
-- **GitHub**: [https://github.com/YYC-Cube/yyc3-learning-platform](https://github.com/YYC-Cube/yyc3-learning-platform)
+- **GitHub**: [YYC-Cube/YYC3-Learning-Platform](https://github.com/YYC-Cube/YYC3-Learning-Platform)
+- **Documentation**: [docs/](docs/) · [docs/README.md](docs/README.md)
 
 ---
 
@@ -361,6 +402,8 @@ YYC³（言语云立方）AI智能学习协作平台是一个**完全免费、�
 | 页面                 | **24**                      | —    |
 | 依赖                 | **60** 运行时 + **35** 开发 | —    |
 
+> 注（2026-12）：monorepo 此后扩展至 **9 个包**（含 `model-adapter` v1.1.0，wave-14 分支覆盖 89.5%）与 **3 个后端服务**——见[项目结构](#-项目结构)与[测试覆盖率](#-测试覆盖率)。
+
 ---
 
 ### 🏗️ 架构概览
@@ -379,17 +422,17 @@ graph TB
         F[课程与考试API]
     end
 
-    subgraph "核心模块"
+    subgraph "包层（Packages）"
         G[自主AI引擎]
-        H[模型适配器]
-        I[学习系统]
-        J[性能监控]
+        H[模型适配器 v1.1.0]
+        I[知识库]
+        J[学习系统]
     end
 
-    subgraph "基础设施"
-        K[TypeScript 严格模式]
-        L[Vitest + V8 覆盖率]
-        M[Docker + pnpm 9]
+    subgraph "后端服务"
+        K[AI 引擎服务]
+        L[API 网关]
+        M[数据服务]
     end
 
     A --> D
@@ -400,8 +443,9 @@ graph TB
     D --> I
     D --> J
     G --> K
-    H --> L
-    I --> M
+    H --> K
+    K --> L
+    L --> M
 ```
 
 ---
@@ -414,7 +458,7 @@ graph TB
 
 #### 🔄 智能模型适配器
 
-统一AI模型编排层，具备智能路由和故障转移机制，支持多提供商集成。
+统一AI模型编排层（`packages/model-adapter/`，v1.1.0），具备智能路由和故障转移机制，支持多提供商集成。
 
 #### 🎓 学习平台
 
@@ -443,7 +487,7 @@ graph TB
 | 技术             | 版本 | 用途                          |
 | ---------------- | ---- | ----------------------------- |
 | **React**        | 19.0 | UI框架，支持并发渲染          |
-| **Next.js**      | 16.1 | React框架，App Router SSR/SSG |
+| **Next.js**      | 16.2 | React框架，App Router SSR/SSG |
 | **TypeScript**   | 5.0+ | 类型安全开发（严格模式）      |
 | **Tailwind CSS** | 3.4  | 实用优先CSS框架               |
 | **Radix UI**     | 1.1+ | 无障碍组件基元                |
@@ -472,8 +516,8 @@ graph TB
 
 ```
 yyc3-learning-platform/
-├── app/                          # Next.js 16 App Router
-│   ├── api/                      # 14个API路由
+├── app/                          # Next.js 16 App Router（24 页面 · 14 API 路由）
+│   ├── api/                      # API 路由
 │   │   ├── auth/                 # 认证（登录、注册）
 │   │   ├── courses/              # 课程管理
 │   │   ├── exams/                # 考试系统
@@ -482,32 +526,66 @@ yyc3-learning-platform/
 │   │   ├── performance/          # 性能监控
 │   │   ├── questions/            # 题目管理
 │   │   ├── teams/                # 团队协作
-│   │   └── user/                 # 用户管理
+│   │   └── user/                 # 用户资料
 │   ├── achievements/             # 成就系统
 │   ├── analytics/                # 数据分析
 │   ├── career-path/              # 职业规划
 │   ├── community/                # 社区功能
-│   ├── courses/                  # 课程页面（共24个）
+│   ├── courses/                  # 课程页面
 │   ├── exam/                     # 考试系统
+│   ├── practice/                 # 练习考试
+│   ├── professional-exam/        # 专业考试
+│   ├── debug-exam/               # 调试模式考试
 │   ├── learning-path/            # 学习路径
 │   ├── profile/                  # 用户资料与设置
-│   └── progress/                 # 进度追踪
-├── components/                   # 115个UI组件
-│   ├── ui/                       # shadcn/ui基础组件
+│   ├── progress/                 # 进度追踪
+│   ├── accessibility/ privacy/ team/  # 无障碍 / 隐私 / 团队路由
+│   └── ui-showcase/ test/        # 展示与沙箱路由
+├── components/                   # UI 组件
+│   ├── ui/                       # shadcn/ui 基础组件（59）
 │   ├── intelligent-ai-widget/    # 企业AI组件
 │   └── theme-provider/           # 主题系统
-├── lib/                          # 37个库模块
+├── lib/                          # 库模块
 │   ├── auth.ts                   # 认证
 │   ├── database.ts               # 数据库层
 │   ├── api-client.ts             # API客户端
 │   ├── validators.ts             # Zod验证器
 │   ├── performance-monitor.ts    # 性能监控
 │   └── monitoring/               # 健康检查系统
-├── packages/                     # Monorepo包
-│   └── autonomous-engine/        # 自主AI引擎
-├── __tests__/                    # 测试套件（37个文件）
-└── vitest.config.ts              # Vitest配置
+├── packages/                     # Monorepo 包（9）
+│   ├── autonomous-engine/        # 自主AI引擎
+│   ├── model-adapter/            # 统一模型适配器（v1.1.0）
+│   ├── knowledge-base/           # 知识库
+│   ├── learning-system/          # 学习系统核心
+│   ├── core-engine/              # 核心引擎
+│   ├── enterprise-ai-widget/     # 企业AI组件包
+│   ├── five-dimensional-management/ # 五维管理
+│   ├── tool-registry/            # 工具注册表
+│   └── widget-ui/                # 组件UI套件
+├── services/                     # 后端微服务（3）
+│   ├── ai-engine/                # AI 引擎服务
+│   ├── api-gateway/              # API 网关
+│   └── data-service/             # 数据服务
+├── __tests__/                    # 测试套件（32 文件；含 packages/ 全仓 60）
+└── vitest.config.ts              # Vitest 配置
 ```
+
+---
+
+### 📚 文档导航
+
+完整文档体系位于 [`docs/`](docs/)——总索引 [docs/README.md](docs/README.md)，完整映射目录 [YYC3-AILP-完整映射目录.md](docs/YYC3-AILP-完整映射目录.md)：
+
+| 类目             | 路径                                                                                                |
+| ---------------- | --------------------------------------------------------------------------------------------------- |
+| 产品与需求       | [docs/YYC3-AILP-产品文档](docs/YYC3-AILP-产品文档) · [需求规划](docs/YYC3-AILP-需求规划)                            |
+| 架构与设计       | [架构设计](docs/YYC3-AILP-架构设计) · [详细设计](docs/YYC3-AILP-详细设计) · [类型定义](docs/YYC3-AILP-类型定义)              |
+| 开发与运维       | [开发阶段](docs/YYC3-AILP-开发阶段) · [运维阶段](docs/YYC3-AILP-运维阶段) · [部署发布](docs/YYC3-AILP-部署发布)              |
+| 测试与质保       | [测试验证](docs/YYC3-AILP-测试验证) · [测试题库](docs/YYC3-AILP-测试题库)                                            |
+| 规划/实施/审核   | [项目规划](docs/YYC3-AILP-项目规划) · [实施步骤](docs/YYC3-AILP-实施步骤) · [项目实施](docs/YYC3-AILP-项目实施) · [项目审核](docs/YYC3-AILP-项目审核) |
+| 智能化与支撑     | [智能协同](docs/YYC3-AILP-智能协同) · [智能浮窗](docs/YYC3-AILP-智能浮窗) · [综合支撑](docs/YYC3-AILP-综合支撑) · [模版规范](docs/YYC3-AILP-模版规范) |
+| API 与学习系统   | [API文档](docs/YYC3-AILP-API文档) · [learning-system](docs/learning-system)                                          |
+| 归档与审核       | [archive](docs/archive) · [2026-05-19 全局审核](docs/YYC3-AILP-2026-05-19-全局审核-文档整理)                          |
 
 ---
 
@@ -522,8 +600,8 @@ yyc3-learning-platform/
 
 ```bash
 # 克隆仓库
-git clone https://github.com/YYC-Cube/yyc3-learning-platform.git
-cd yyc3-learning-platform
+git clone git@github.com:YYC-Cube/YYC3-Learning-Platform.git
+cd YYC3-Learning-Platform
 
 # 安装依赖
 pnpm install
@@ -557,7 +635,7 @@ docker-compose up -d
 
 ### 📈 测试覆盖率
 
-核心模块覆盖率（`coverage.include` 范围内）：
+核心模块覆盖率基线（`coverage.include` 范围内，2026-05 审核）：
 
 | 类别         | 行         | 语句       | 函数       | 分支       |
 | ------------ | ---------- | ---------- | ---------- | ---------- |
@@ -567,6 +645,8 @@ docker-compose up -d
 | lib 基础设施 | 80%+       | 80%+       | 65%+       | 75%+       |
 
 所有覆盖率阈值设置为每项指标最低 **60%**。
+
+> 波次更新（2026-12）：`packages/model-adapter` v1.1.0——istanbul 全口径分支覆盖 **71.86% → 89.5%**（≥85% 门达标，wave-14）。
 
 ---
 
@@ -620,9 +700,8 @@ docker-compose up -d
 
 ### 🌐 相关链接
 
-- **官方网站**：[https://yyc3.0379.email](https://yyc3.0379.email)
-- **文档中心**：[https://docs.yyc3.0379.email](https://docs.yyc3.0379.email)
-- **GitHub**：[https://github.com/YYC-Cube/yyc3-learning-platform](https://github.com/YYC-Cube/yyc3-learning-platform)
+- **GitHub**：[YYC-Cube/YYC3-Learning-Platform](https://github.com/YYC-Cube/YYC3-Learning-Platform)
+- **文档中心**：[docs/](docs/) · [docs/README.md](docs/README.md)
 
 ---
 
@@ -632,7 +711,7 @@ docker-compose up -d
 
 ---
 
-> 「**_YanYuCloudCube_**」
-> 「**_<admin@0379.email>_**」
-> 「**_Words Initiate Quadrants, Language Serves as Core for the Future_**」
-> 「**_All things converge in the cloud pivot; Deep stacks ignite a new era of intelligence_**」
+> ***YanYuCloudCube***
+> *言启象限 | 语枢未来*
+> *Words Initiate Quadrants, Language Serves as Core for Future*
+> *万象归元于云枢 | 深栈智启新纪元*
